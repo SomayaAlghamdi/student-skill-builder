@@ -1,0 +1,11 @@
+# Installed dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Environment variables and private database configuration
+.env
+.env.local
+.env.*.local
+backend/db.local.php
