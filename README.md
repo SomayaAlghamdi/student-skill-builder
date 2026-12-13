@@ -28,6 +28,8 @@ The application uses `fetch()` and `async/await` to query `https://api.github.co
 ```text
 student-skill-builder/
   backend/          PHP endpoints, database schema and configuration example
+  public/
+    .htaccess       React Router configuration
   src/
     components/     Reusable navigation, cards and route protection
     pages/          Application pages
@@ -35,8 +37,10 @@ student-skill-builder/
     utils/          GitHub and PHP API helpers
     App.jsx         Routes and shared state
     main.jsx        React entry point
+  .gitignore
   index.html
   package.json
+  package-lock.json
   vite.config.js
   README.md
 ```
@@ -46,7 +50,9 @@ student-skill-builder/
 1. Install Node.js compatible with Vite 8 (20.19+ or 22.12+ on supported release lines), npm and XAMPP.
 2. Open the project folder containing `package.json` in VS Code.
 3. Start Apache and MySQL in XAMPP.
-4. Copy the `backend` folder to `C:\xampp\htdocs\student-skill-builder\backend`.
+4. Copy the `backend` folder to
+   `C:\xampp\htdocs\student-skill-builder\backend\`.
+   Do not copy the hosting-specific `db.local.php` file.
 5. Open `http://localhost/phpmyadmin/` and import `backend/database.sql` if the `skill_builder` database does not already exist. Keep existing data when updating.
 6. Run `npm ci` if a package lock is available; otherwise run `npm install`. Then run `npm run dev`.
 7. Open the URL printed by Vite (usually `http://localhost:5173/`).
@@ -59,7 +65,27 @@ Explore repositories as a guest. Create a test account and log in to save or rem
 
 ## Build and Deployment
 
-Run `npm run build` to generate `dist/`. A live deployment requires PHP and MariaDB/MySQL hosting, HTTPS, routing `/api/` to the PHP endpoints and SPA fallback routing for React Router. The Vite development proxy is not included in the production build. Copy `backend/db.example.php` to `backend/db.local.php` and configure the hosting database; never commit real credentials. On shared hosting, create the database in the hosting panel and import the table definitions into it rather than assuming permission to create databases with SQL.
+The application is hosted on InfinityFree, which supports
+PHP and MySQL.
+
+To deploy the application:
+
+1. Run `npm run build` to generate the `dist` folder.
+2. Create a MySQL database using the hosting control panel.
+3. Execute the table definitions from `backend/database.sql`
+   in the hosting database, excluding the `CREATE DATABASE`
+   and `USE` statements.
+4. Copy `backend/db.example.php` to `backend/db.local.php`
+   and configure the hosting database credentials.
+5. Upload the contents of `dist` to the `htdocs` directory.
+6. Upload the required PHP files and database configuration
+   to the `htdocs/backend` directory.
+7. Use the `.htaccess` file to support React Router routes.
+
+During local development, API requests use the Vite proxy.
+In production, requests are sent directly to the PHP backend.
+
+Database credentials must never be committed to GitHub.
 
 ## Security and Limitations
 
@@ -74,4 +100,6 @@ Passwords are hashed with PHP password functions. Prepared statements and sessio
 
 ## Live Demo
 
-The public URL will be added after deployment and verification.
+The application is deployed on InfinityFree.
+
+[Student Skill Builder](https://student-skill-builder.infinityfree.me/)
