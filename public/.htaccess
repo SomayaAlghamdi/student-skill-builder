@@ -1,0 +1,12 @@
+# Enable URL rewriting for React Router.
+RewriteEngine On
+
+# Keep backend requests separate from React routes.
+RewriteRule ^backend(/|$) - [L]
+
+# Serve existing files and directories normally.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Send React page requests to the main application.
+RewriteRule ^ index.html [L]
