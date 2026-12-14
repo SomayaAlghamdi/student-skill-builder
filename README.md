@@ -61,7 +61,12 @@ The Vite proxy forwards `/api/` requests to Apache on port 80. If Apache uses a 
 
 ## Usage
 
-Explore repositories as a guest. Create a test account and log in to save or remove projects. Open My Profile to update your name and see the saved-project count. Log out to end the session.
+1. Open Explore Projects to search for GitHub projects and use the available filters.
+2. Open any project on GitHub to explore its details and source code.
+3. Create a test account and log in to save projects.
+4. Open Saved Projects to view or remove saved projects.
+5. Open My Profile to update your name and view the saved-project count.
+6. Log out to end the session.
 
 ## Build and Deployment
 
