@@ -31,8 +31,7 @@ export default function Profile({ user, onLogin, saved }) {
             </div>
         </div>
         <p className="notice">
-            {saved.length}
-            saved projects
+            {saved.length} {saved.length === 1 ? 'saved project' : 'saved projects'}
         </p>
         <h2>Personal Information</h2>
         <label>
